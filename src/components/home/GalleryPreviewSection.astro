@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+// We'll treat local images as just strings for now if not importing them directly can be tricky without astro:assets fully set up for dynamic local imports, 
+// but since we know the paths, we can use <img> or import them if needed. 
+// For this refactor, I'll stick to <img> with loading="lazy" for local assets to match current behavior but cleaner.
+---
+
+<section class="py-20 bg-brand-dark">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <span class="text-brand-gold font-bold tracking-widest uppercase text-sm mb-2 block">Galería</span>
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Viví la experiencia Brava</h2>
+      <p class="text-gray-400 max-w-2xl mx-auto">Descubrí el ambiente único que nos caracteriza</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <!-- Gallery Image 1 - Bar Interior -->
+      <div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+        <img 
+          src="https://images.unsplash.com/photo-1555658636-6e4a36218be7?auto=format&fit=crop&w=600&q=80" 
+          alt="Barra Principal" 
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+          <span class="text-white text-sm font-bold">Barra Principal</span>
+        </div>
+      </div>
+
+      <!-- Gallery Image 2 - Food -->
+      <div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+        <img 
+          src="/images/burger.jpg" 
+          alt="Gastronomía" 
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+          <span class="text-white text-sm font-bold">Gastronomía</span>
+        </div>
+      </div>
+
+      <!-- Gallery Image 3 - Terrace -->
+      <div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+        <img 
+          src="/images/terrace.jpg" 
+          alt="Terraza" 
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+          <span class="text-white text-sm font-bold">Terraza</span>
+        </div>
+      </div>
+
+      <!-- Gallery Image 4 - Live Music -->
+      <div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+        <img 
+          src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80" 
+          alt="Música en Vivo" 
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+          <span class="text-white text-sm font-bold">Música en Vivo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/galeria" class="btn-outline">Ver galería completa</a>
+    </div>
+  </div>
+</section>

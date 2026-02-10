@@ -1,0 +1,51 @@
+---
+import barConfig from '../../data/bar-config.json';
+---
+
+<section class="py-20 relative overflow-hidden">
+  <div class="absolute inset-0 bg-brand-gold/5 -skew-y-3 origin-right"></div>
+  <div class="container-custom relative">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6">¿Dónde encontrarnos?</h2>
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-white font-bold">{barConfig.contact.address}</p>
+              <p class="text-gray-400 text-sm">Godoy Cruz, Mendoza</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-white font-bold">Horarios de esta semana</p>
+              <p class="text-gray-400 text-sm">{barConfig.hours[4].day} a {barConfig.hours[5].day}: {barConfig.hours[4].open} - {barConfig.hours[4].close}</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={barConfig.contact.maps_url} target="_blank" class="btn-primary">Como llegar</a>
+          <a href="/ubicacion" class="btn-outline">Ver todos los horarios</a>
+        </div>
+      </div>
+      <div class="h-[400px] rounded-2xl overflow-hidden card-glass p-0 border-white/20">
+         <!-- Interactive Map -->
+         <iframe 
+           src="https://maps.google.com/maps?q=Av.+San+Mart%C3%ADn+1234,+Godoy+Cruz,+Mendoza&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+           width="100%" 
+           height="100%" 
+           style="border:0;" 
+           allowfullscreen="" 
+           loading="lazy" 
+           referrerpolicy="no-referrer-when-downgrade"
+           class="w-full h-full grayscale invert-[.1] contrast-[1.2] opacity-80 hover:opacity-100 transition-opacity"
+         ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

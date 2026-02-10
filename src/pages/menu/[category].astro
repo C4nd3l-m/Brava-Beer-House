@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuCard from '../../components/MenuCard.astro';
+import menuData from '../../data/menu.json';
+
+export function getStaticPaths() {
+  return menuData.categories.map(category => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+---
+
+<BaseLayout 
+  title={`${category.name} | Menú`} 
+  description={`Descubrí nuestras opciones de ${category.name} en Brava Beer House.`}
+>
+  <div class="pt-24 pb-12 bg-brand-dark min-h-screen">
+    <div class="container-custom">
+      <!-- Breadcrumb -->
+      <nav class="flex mb-8 text-sm text-gray-400">
+        <a href="/" class="hover:text-brand-gold transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/menu" class="hover:text-brand-gold transition-colors">Menú</a>
+        <span class="mx-2">/</span>
+        <span class="text-white font-medium">{category.name}</span>
+      </nav>
+
+      <!-- Header -->
+      <div class="mb-12 border-l-4 border-brand-gold pl-6 animate-fade-in">
+        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-2">{category.name}</h1>
+        <p class="text-gray-400">Elegí tus favoritos</p>
+      </div>
+
+      <!-- Items Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-slide-up">
+        {category.items.map((item, index) => (
+          <div style={`animation-delay: ${index * 0.1}s`}>
+            <MenuCard 
+              name={item.name}
+              description={item.desc}
+              price={item.price}
+              abv={("abv" in item) ? (item as any).abv : undefined}
+              ibu={("ibu" in item) ? (item as any).ibu : undefined}
+              highlight={index === 0}
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- Back to Menu -->
+      <div class="mt-12 text-center">
+        <a href="/menu" class="inline-flex items-center gap-2 text-brand-gold hover:text-white transition-colors font-medium">
+          ← Volver a Categorías
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

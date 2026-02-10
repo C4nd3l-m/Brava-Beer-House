@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  image?: string;
+  objectPosition?: string;
+}
+
+const { title, subtitle, image, objectPosition = 'center' } = Astro.props;
+---
+
+<section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden bg-brand-dark">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-brand-dark/30 z-10"></div>
+    <!-- Fallback gradient if no image -->
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-black"></div>
+    
+    {image && (
+      <img 
+        src={image} 
+        alt="Brava Beer House Interior" 
+        class="w-full h-full object-cover animate-fade-in scale-105 relative z-0 mt-20"
+        style={{ objectPosition }}
+        loading="eager"
+      />
+    )}
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-20 text-center px-4 max-w-4xl mx-auto animate-slide-up">
+    <span class="inline-block py-1 px-3 rounded-full bg-brand-gold/20 text-brand-gold text-sm font-bold mb-6 tracking-widest uppercase backdrop-blur-sm border border-brand-gold/30">
+      Est. 2024 • Mendoza
+    </span>
+    
+    <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-6 leading-tight">
+      {title}
+    </h1>
+    
+    <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+      {subtitle}
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="/menu" class="btn-primary w-full sm:w-auto text-lg group">
+        Ver Menú Digital
+        <span class="inline-block transform group-hover:translate-x-1 transition-transform ml-2">→</span>
+      </a>
+      <a href="/reservas" class="btn-outline w-full sm:w-auto text-lg backdrop-blur-sm bg-brand-dark/20 text-white border-white hover:border-brand-gold hover:text-brand-dark">
+        Reservar Mesa
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+      <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { title, description, icon } = Astro.props;
+---
+
+<div class="card-glass p-6 text-center group hover:-translate-y-2 transition-transform duration-300">
+  <div class="w-16 h-16 mx-auto mb-4 bg-brand-gold/10 rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-dark transition-colors duration-300">
+    <slot name="icon" />
+  </div>
+  <h3 class="text-xl font-display font-bold text-white mb-2">{title}</h3>
+  <p class="text-gray-400 text-sm leading-relaxed">{description}</p>
+</div>

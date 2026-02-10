@@ -1,0 +1,38 @@
+---
+import TestimonialCard from '../TestimonialCard.astro';
+import testimonials from '../../data/testimonials.json';
+
+interface Testimonial {
+  author: string;
+  rating: number;
+  text: string;
+  date: string;
+}
+---
+
+<section class="py-20 bg-brand-surface/30">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4">Lo que dicen de nosotros</h2>
+      <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {testimonials.map((review: Testimonial) => (
+        <TestimonialCard 
+          author={review.author}
+          rating={review.rating}
+          text={review.text}
+          date={review.date}
+        />
+      ))}
+    </div>
+  </div>
+
+  <div class="text-center mt-12">
+      <a href="https://g.page/r/example" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.545 10.539v2.247h3.763c-.15 1.096-1.275 3.235-3.763 3.235-2.274 0-4.131-1.89-4.131-4.221 0-2.33 1.857-4.221 4.131-4.221 1.288 0 2.152.553 2.645 1.025l1.782-1.72C15.827 5.962 14.33 5.309 12.545 5.309c-3.951 0-7.155 3.228-7.155 7.212 0 3.983 3.204 7.211 7.155 7.211 3.972 0 6.649-2.81 6.649-6.786 0-.582-.057-1.025-.133-1.407h-6.516z"/></svg>
+          Ver más reseñas en Google
+      </a>
+  </div>
+</section>

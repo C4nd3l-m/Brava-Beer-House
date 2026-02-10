@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "id": "cervezas",
+      "name": "Cervezas",
+      "items": [
+        { "id": "ipa", "name": "IPA Andina", "desc": "Lupulada, cítrica y con carácter.", "price": 4500, "abv": "6.5%", "ibu": 55 },
+        { "id": "stout", "name": "Stout Patagónica", "desc": "Notas a café y chocolate amargo.", "price": 4500, "abv": "5.8%", "ibu": 30 },
+        { "id": "honey", "name": "Honey Beer", "desc": "Suave, dulce y refrescante.", "price": 4200, "abv": "5.0%", "ibu": 15 },
+        { "id": "scottish", "name": "Scottish Ale", "desc": "Rojiza, maltosa y equilibrada.", "price": 4200, "abv": "5.5%", "ibu": 20 }
+      ]
+    },
+    {
+      "id": "hamburguesas",
+      "name": "Hamburguesas",
+      "items": [
+        { "id": "brava", "name": "Brava Clásica", "desc": "Doble carne, cheddar, bacon y salsa brava.", "price": 8500 },
+        { "id": "blue", "name": "Blue Cheese", "desc": "Queso azul, cebolla caramelizada y rúcula.", "price": 8900 },
+        { "id": "veggie", "name": "Veggie Quinoa", "desc": "Medallón de quinoa, palta y tomate.", "price": 8200 }
+      ]
+    },
+    {
+      "id": "tapeo",
+      "name": "Para Picar",
+      "items": [
+        { "id": "papas", "name": "Papas Bravas", "desc": "Con cheddar, bacon y verdeo.", "price": 5500 },
+        { "id": "bastones", "name": "Bastones de Mozzarella", "desc": "Con salsa de tomate casera.", "price": 4800 },
+        { "id": "alitas", "name": "Alitas BBQ", "desc": "Glaseadas con barbacoa ahumada.", "price": 5200 }
+      ]
+    }
+  ]
+}

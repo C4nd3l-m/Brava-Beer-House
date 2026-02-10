@@ -1,0 +1,31 @@
+{
+  "name": "Brava Beer House",
+  "tagline": "Cerveza artesanal con alma mendocina",
+  "description": "El mejor ambiente de Mendoza para disfrutar cervezas artesanales premium, cocina gourmet y música en vivo.",
+  "contact": {
+    "phone": "+54 9 261 123 4567",
+    "whatsapp": "5492611234567",
+    "email": "hola@bravabeer.com.ar",
+    "address": "Av. San Martín 1234, Godoy Cruz, Mendoza",
+    "maps_url": "https://goo.gl/maps/example"
+  },
+  "social": {
+    "instagram": "https://instagram.com/bravabeer",
+    "facebook": "https://facebook.com/bravabeer"
+  },
+  "hours": [
+    { "day": "Lunes", "open": "18:00", "close": "01:00" },
+    { "day": "Martes", "open": "18:00", "close": "01:00" },
+    { "day": "Miércoles", "open": "18:00", "close": "02:00" },
+    { "day": "Jueves", "open": "18:00", "close": "02:00" },
+    { "day": "Viernes", "open": "18:00", "close": "04:00" },
+    { "day": "Sábado", "open": "18:00", "close": "04:00" },
+    { "day": "Domingo", "open": "19:00", "close": "00:00" }
+  ],
+  "features": [
+    { "icon": "beer", "title": "Cerveza Artesanal", "desc": "12 canillas rotativas" },
+    { "icon": "food", "title": "Cocina Gourmet", "desc": "Hamburguesas y tapeo" },
+    { "icon": "music", "title": "Música en Vivo", "desc": "Shows cada fin de semana" },
+    { "icon": "location", "title": "Terraza", "desc": "El mejor sunset" }
+  ]
+}

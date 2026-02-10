@@ -1,0 +1,20 @@
+[
+  {
+    "author": "Martín G.",
+    "rating": 5,
+    "text": "La mejor IPA de Mendoza. El ambiente es increíble y la música en vivo le da un toque especial. ¡Súper recomendado!",
+    "date": "Hace 2 días"
+  },
+  {
+    "author": "Sofía L.",
+    "rating": 5,
+    "text": "Excelente atención y las hamburguesas son gigantes. Fui con amigas y nos encantó la terraza.",
+    "date": "Hace 1 semana"
+  },
+  {
+    "author": "Juan Pablo R.",
+    "rating": 4,
+    "text": "Buen lugar para after office. Precios razonables y buena variedad de cervezas artesanales.",
+    "date": "Hace 2 semanas"
+  }
+]
